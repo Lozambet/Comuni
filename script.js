@@ -23,7 +23,10 @@ order.addEventListener('change', async()=>{
         let current = dati[i]
         crea_linea([
             current['nome'],
-            current['popolazione']
+            current['popolazione'],
+            current['sigla'],
+            current['densità']+' ab/km²',
+            current['superficie']+' km²',
         ])
     }
 })

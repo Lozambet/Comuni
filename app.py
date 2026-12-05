@@ -14,12 +14,24 @@ class comune:
         self.nome = nome
         self.sigla = sigla
         self.popolazione = popolazione
-        self.superficie = superficie
+        self.densità = round(int(popolazione)/float(superficie)) if popolazione is not None and superficie else 0
+        # +'ab/km²'
+        self.superficie = round(superficie, 0) if superficie else 0
         self.regione = regione
     def __str__(self):
         return f"{self.nome}, {self.popolazione} abitanti"
+    def to_dict(self):
+        return {
+            "nome": self.nome,
+            "sigla": self.sigla,
+            "popolazione": self.popolazione,
+            "superficie": self.superficie,
+            "regione": self.regione,
+            "densità": self.densità,
+        }
 
-for ind, el in enumerate(dizionario):
+
+for el in dizionario:
     lista_comuni.append(comune(
         el['nome'],
         el['sigla'],
@@ -28,11 +40,17 @@ for ind, el in enumerate(dizionario):
         el['regione'],
         ))
 
+print(lista_comuni[0].densità)
+
 ordinati = sorted(lista_comuni, key=lambda x:x.popolazione, reverse=True)
 
 @app.route('/api/alfabetico')
-def send():
+def send_v1():
     return jsonify(dizionario)
+
+@app.route('/api/abitanti')
+def send_v2():
+    return jsonify([c.to_dict() for c in ordinati])
 
 if __name__=='__main__':
     app.run(debug=True)
