@@ -16,7 +16,8 @@ function crea_linea(lista){
 
 order.addEventListener('change', async()=>{
     order_label.textContent=order.value
-    dati = await from_python('http://127.0.0.1:5000/api/'+'alfabetico')
+    let url = order.value.trim().toLowerCase()
+    dati = await from_python(`http://127.0.0.1:5000/api/${url}`)
     console.log(dati)
     for (let i=0; i<dati.length; i++){
         let current = dati[i]
