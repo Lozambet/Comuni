@@ -1,0 +1,32 @@
+:root{
+    --bg-col: #1E1E1E;
+    --color: #ffffff;
+    --font-fam: 'Quicksand', sans-serif;
+}
+body{
+    position: absolute;
+    background-color: var(--bg-col);
+    color: var(--color);
+    font-family: var(--font-fam);
+    inset: 20px;
+    scrollbar-width: none;
+}
+html{
+    scrollbar-width: none;
+}
+table{
+    border: 1px solid white;
+    border-radius: 10px;
+    padding: 5px 10px;
+    border-spacing: 15px 5px;
+    text-align: left;
+}
+th{
+    padding: 5px 0px 10px;
+}
+select{
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    margin: 0px 0px 20px ;
+}
